@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Manager - Service Desk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">IT</div>
+        <div>
+            <h2>Outer Heaven IT</h2>
+            <span>Service Desk</span>
+        </div>
+    </div>
+
+    <div class="menu-title">MENU PRINCIPAL</div>
+
+    <nav>
+        <a href="#" class="menu-item active" data-page="dashboard">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a href="#" class="menu-item" data-page="chamados">
+            <span>▣</span> Chamados
+        </a>
+
+        <a href="#" class="menu-item" data-page="equipamentos">
+            <span>▤</span> Equipamentos
+        </a>
+
+        <a href="#" class="menu-item" data-page="usuarios">
+            <span>♙</span> Usuários
+        </a>
+
+        <a href="#" class="menu-item" data-page="relatorios">
+            <span>▥</span> Relatórios
+        </a>
+
+        <a href="#" class="menu-item" data-page="configuracoes">
+            <span>⚙</span> Configurações
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="user-avatar">A</div>
+        <div>
+            <strong>Administrador</strong>
+            <small>Suporte de TI</small>
+        </div>
+    </div>
+
+</div>
+
+<main class="main">
+
+    <header class="topbar">
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+        <div>
+            <h2 id="page-title">Dashboard</h2>
+            <small>Sistema de gerenciamento de TI</small>
+        </div>
+
+        <div class="topbar-right">
+            <span>🔔</span>
+            <div class="profile">Administrador ▾</div>
+        </div>
+    </header>
+
+    <section class="content">
+
+        <!-- DASHBOARD -->
+
+        <div class="page active" id="dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Visão geral</h1>
+                    <p>Acompanhe os indicadores do suporte de TI.</p>
+                </div>
+
+                <button class="btn-primary" onclick="openModal()">
+                    + Novo chamado
+                </button>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <p>Total de chamados</p>
+                    <h2 id="totalTickets">0</h2>
+                    <small>Todos os registros</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Chamados abertos</p>
+                    <h2 id="openTickets">0</h2>
+                    <small>Aguardando atendimento</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">⚙</div>
+                    <p>Em andamento</p>
+                    <h2 id="progressTickets">0</h2>
+                    <small>Em atendimento</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Resolvidos</p>
+                    <h2 id="resolvedTickets">0</h2>
+                    <small>Chamados concluídos</small>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Chamados recentes</h3>
+                            <p>Últimas solicitações registradas</p>
+                        </div>
+                        <button class="btn-link" onclick="navigate('chamados')">
+                            Ver todos
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Assunto</th>
+                                    <th>Solicitante</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTickets"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Resumo dos chamados</h3>
+                    <p>Distribuição por situação</p>
+
+                    <div id="ticketSummary"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CHAMADOS -->
+
+        <div class="page" id="chamados">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Gerenciamento de chamados</h1>
+                    <p>Consulte e gerencie todas as solicitações.</p>
+                </div>
+
+                <button class="btn-primary" onclick="openModal()">
+                    + Abrir chamado
+                </button>
+            </div>
+
+            <div class="panel">
+
+                <div class="filters">
+                    <input
+                        type="text"
+                        id="searchTicket"
+                        placeholder="Pesquisar chamado..."
+                        oninput="renderTickets()"
+                    >
+
+                    <select id="filterStatus" onchange="renderTickets()">
+                        <option value="">Todos os status</option>
+                        <option>Aberto</option>
+                        <option>Em andamento</option>
+                        <option>Pendente</option>
+                        <option>Resolvido</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Assunto</th>
+                                <th>Solicitante</th>
+                                <th>Categoria</th>
+                                <th>Prioridade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ticketTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- EQUIPAMENTOS -->
+
+        <div class="page" id="equipamentos">
+            <div class="page-heading">
+                <div>
+                    <h1>Equipamentos</h1>
+                    <p>Controle dos ativos de tecnologia.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Inventário de TI</h3>
+                <div class="equipment-grid">
+                    <div class="equipment-card">
+                        <span>💻</span>
+                        <h2>48</h2>
+                        <p>Computadores</p>
+                    </div>
+                    <div class="equipment-card">
+                        <span>🖨️</span>
+                        <h2>12</h2>
+                        <p>Impressoras</p>
+                    </div>
+                    <div class="equipment-card">
+                        <span>🖥️</span>
+                        <h2>25</h2>
+                        <p>Monitores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- USUÁRIOS -->
+
+        <div class="page" id="usuarios">
+            <div class="page-heading">
+                <div>
+                    <h1>Usuários</h1>
+                    <p>Gerenciamento de usuários do sistema.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Usuários cadastrados</h3>
+                <p>Área preparada para cadastro e gerenciamento de usuários.</p>
+            </div>
+        </div>
+
+        <!-- RELATÓRIOS -->
+
+        <div class="page" id="relatorios">
+            <div class="page-heading">
+                <div>
+                    <h1>Relatórios</h1>
+                    <p>Indicadores de atendimento de TI.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Relatório de chamados</h3>
+                <div id="reportContent"></div>
+            </div>
+        </div>
+
+        <!-- CONFIGURAÇÕES -->
+
+        <div class="page" id="configuracoes">
+            <div class="page-heading">
+                <div>
+                    <h1>Configurações</h1>
+                    <p>Configurações gerais do sistema.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Configurações do sistema</h3>
+                <p>Área administrativa do IT Manager.</p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- MODAL NOVO CHAMADO -->
+
+<div class="modal-overlay" id="ticketModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Novo chamado</h2>
+                <p>Preencha os dados da solicitação.</p>
+            </div>
+
+            <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="ticketForm">
+
+            <label>Assunto</label>
+            <input type="text" id="ticketTitle" required
+                placeholder="Descreva o problema">
+
+            <label>Solicitante</label>
+            <input type="text" id="ticketUser" required
+                placeholder="Nome do usuário">
+
+            <label>Categoria</label>
+            <select id="ticketCategory">
+                <option>Hardware</option>
+                <option>Software</option>
+                <option>Rede</option>
+                <option>Impressora</option>
+                <option>Acesso</option>
+            </select>
+
+            <label>Prioridade</label>
+            <select id="ticketPriority">
+                <option>Baixa</option>
+                <option>Média</option>
+                <option>Alta</option>
+                <option>Crítica</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary"
+                    onclick="closeModal()">Cancelar</button>
+
+                <button type="submit" class="btn-primary">
+                    Criar chamado
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
